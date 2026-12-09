@@ -135,3 +135,5 @@ matin « Ton 800 passe dans {{minutes}} minutes ».
   communautaire gratuit, à partir des données du RTC.
 - Vélos : flux GBFS public d'àVélo.
 - Code de l'intégration : licence Apache 2.0.
+
+RTC et son logo sont des marques du Réseau de transport de la Capitale. Cette intégration est non officielle, sans lien avec le Réseau de transport de la Capitale ni approuvée par lui.

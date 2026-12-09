@@ -128,3 +128,5 @@ then "Back in service" when it returns. There is nothing to do.
   service, from the RTC data.
 - Bikes: public GBFS feed of àVélo.
 - Integration code: Apache 2.0 licence.
+
+RTC and its logo are trademarks of Réseau de transport de la Capitale. This integration is unofficial and is not affiliated with, endorsed or sponsored by Réseau de transport de la Capitale.

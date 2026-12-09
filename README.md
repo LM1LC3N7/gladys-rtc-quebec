@@ -86,3 +86,5 @@ and the conventions.
 - Code: Apache License 2.0. Parts of `src/devices/` are adapted from
   [prohand/gladys-transport-commun-lyonnais](https://github.com/prohand/gladys-transport-commun-lyonnais)
   (Apache-2.0), see [NOTICE](NOTICE).
+
+RTC and its logo are trademarks of Réseau de transport de la Capitale. This integration is unofficial and is not affiliated with, endorsed or sponsored by Réseau de transport de la Capitale.
