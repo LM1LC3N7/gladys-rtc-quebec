@@ -94,11 +94,12 @@ cards.
 
 ## Data sources: what is known and how
 
-- **Stop codes**: the 4-digit number on the RTC sign; the GTFS `stop_id` is
-  `1-<code>` (checked on the static GTFS of 2026-10: 4,316 codes). The
-  `stop_name` repeats the code ("Champlain/1005"): the table takes the
-  `stop_desc`, the corner ("Rue Champlain / boul. Champlain").
-- **Routes**: `route_id` is `1-<short name>` (`1-800` is the Métrobus 800).
+- **Stop codes**: the 4-digit number on the RTC sign; the static GTFS of
+  2026-12 (4,187 codes) has two rows per sign, `0:<code>`, the pole where the
+  buses stop (`location_type` 0), and `1:<code>`, its station
+  (`parent_station`). Until then it was one row, `1-<code>`: the ids are not
+  stable, the codes are. The table takes the `stop_desc`, the corner ("Rue Champlain / boul. Champlain").
+- **Routes**: `route_id` is the short name (`800`; `1-800` until 2026-12).
 - **Real time**: none in the open (the RTC keeps it in its Nomade app). The
   boards show scheduled times ("~"). If the RTC opens a GTFS-Realtime feed,
   fill `NETWORK.realtime` (see gladys-translink and gladys-octranspo) and
@@ -112,9 +113,12 @@ cards.
   used: the client reads 2.x). Station ids are short digit strings, true
   booleans; the e-bikes are the `vehicle_types_available` whose
   `propulsion_type` is electric.
-- **Transitous**: ids are `ca-qc-RTC_1-<code>`. No real time for the RTC
-  (`realTime: false`). `/v5/stoptimes` answers for a group of stops: the
-  departures are filtered on the code's own stop_ids. Usage policy:
+- **Transitous**: ids are `ca-qc-RTC_1:<code>`. No real time for the RTC
+  (`realTime: false`). `/v5/stoptimes` is asked with
+  `radius=1&exactRadius=true` (`radius=0` misses some stops), else it answers
+  for a group of stops. A 404 is an id that changed: `findByCode` looks for the
+  sign on `/v1/map/stops` by its `stopCode`. No stop time at all is
+  `DeparturesUnavailableError`, "Timetable unavailable", never an empty board. Usage policy:
   open-source non-commercial, User-Agent with a contact, stay light — keep the
   caches and the 120 s floor (`MIN_SCHEDULE_POLL_FREQUENCY`).
 

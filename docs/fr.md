@@ -87,7 +87,8 @@ filtre de lignes après `@` et un nom après `:`.
 **Arrêt :**
 
 - **Prochain passage**, **Passage 2**… : les minutes d'attente. 999 signifie
-  qu'aucun passage n'est prévu.
+  qu'aucun passage n'est prévu, ou que l'horaire est indisponible : **Prochains
+  passages** dit lequel des deux.
 - **Ligne du prochain passage**… : le numéro de ligne (« 800 », « 11G »).
 - **Prochains passages** : un résumé, par exemple `1 ~3 min · 6 ~11 min`.
 
@@ -114,14 +115,15 @@ matin « Ton 800 passe dans {{minutes}} minutes ».
 
 ## Dépannage
 
-| Message ou symptôme                                    | Que faire                                                                                                             |
-| ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| « indiquez l'adresse de votre maison »                 | _Paramètres → Maisons_ : placez la maison sur la carte, puis enregistrez à nouveau la configuration de l'intégration. |
-| « Gladys n'a pas partagé la position de votre maison » | Réinstallez l'intégration et acceptez l'accès à la position, ou tapez des numéros d'arrêt.                            |
-| Rien dans l'onglet Découverte                          | Lisez le message de la page de configuration : il dit ce qui manque.                                                  |
-| « L'arrêt … n'est pas dans la liste des arrêts »       | Vérifiez le numéro sur le panneau. Un arrêt tout nouveau arrive avec la prochaine version de l'intégration.           |
-| Station « Retirée du réseau àVélo »                    | La station n'est plus dans le réseau, souvent pour l'hiver : elle reviendra seule.                                    |
-| Un arrêt reste à 999                                   | Aucun passage prévu (la nuit), ou un filtre de ligne qui ne correspond à aucune ligne de l'arrêt.                     |
+| Message ou symptôme                                    | Que faire                                                                                                                                                                                                                                              |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| « indiquez l'adresse de votre maison »                 | _Paramètres → Maisons_ : placez la maison sur la carte, puis enregistrez à nouveau la configuration de l'intégration.                                                                                                                                  |
+| « Gladys n'a pas partagé la position de votre maison » | Réinstallez l'intégration et acceptez l'accès à la position, ou tapez des numéros d'arrêt.                                                                                                                                                             |
+| Rien dans l'onglet Découverte                          | Lisez le message de la page de configuration : il dit ce qui manque.                                                                                                                                                                                   |
+| « L'arrêt … n'est pas dans la liste des arrêts »       | Vérifiez le numéro sur le panneau. Un arrêt tout nouveau arrive avec la prochaine version de l'intégration.                                                                                                                                            |
+| Station « Retirée du réseau àVélo »                    | La station n'est plus dans le réseau, souvent pour l'hiver : elle reviendra seule.                                                                                                                                                                     |
+| « Horaire indisponible »                               | Le service des horaires n'a rien pour cet arrêt pour l'instant : il y a peut-être des bus. L'intégration regarde à nouveau toutes les 15 minutes. Si cela dure, le RTC a peut-être supprimé l'arrêt : vérifiez le panneau, ou cherchez l'arrêt voisin. |
+| Un arrêt reste à 999                                   | Aucun passage prévu (la nuit), ou un filtre de ligne qui ne correspond à aucune ligne de l'arrêt.                                                                                                                                                      |
 
 ## Vie privée, données et licences
 
@@ -130,7 +132,7 @@ matin « Ton 800 passe dans {{minutes}} minutes ».
 - Liste des arrêts : GTFS du RTC, livré avec l'intégration et mis à jour à
   chaque version. « Application, produit ou service, intégrant les
   Informations publiques du Réseau de transport de la Capitale, mises à jour
-  le 2026-10-11. » ([conditions](https://www.rtcquebec.ca/donnees-ouvertes))
+  le 2026-12-30. » ([conditions](https://www.rtcquebec.ca/donnees-ouvertes))
 - Passages : [Transitous](https://transitous.org/sources/), un service
   communautaire gratuit, à partir des données du RTC.
 - Vélos : flux GBFS public d'àVélo.

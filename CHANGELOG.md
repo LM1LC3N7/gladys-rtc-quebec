@@ -10,6 +10,13 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Fixed
+
+- Every stop was in error since the RTC renumbered its stops (`1-1134` became `0:1134`): the departures are back, with nothing to redo for the stops already added.
+- A stop whose identifier changes again is now found by the number on its sign.
+- "Timetable unavailable" instead of "No upcoming departure" when the timetable service has nothing for a stop, or when the RTC removed the stop.
+- Stop and route lists updated to the RTC data of 2026-12-30.
+
 ## [0.1.6] - 2026-12-10
 
 ### Fixed

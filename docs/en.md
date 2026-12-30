@@ -81,7 +81,8 @@ filter after `@` and a name after `:`.
 **Stop:**
 
 - **Next departure**, **Departure 2**…: the minutes to wait. 999 means no
-  departure is scheduled.
+  departure is scheduled, or that the timetable is unavailable: **Next
+  departures** tells which.
 - **Next departure route**…: the route ("800", "11G").
 - **Next departures**: a summary, e.g. `1 ~3 min · 6 ~11 min`.
 
@@ -107,14 +108,15 @@ then "Back in service" when it returns. There is nothing to do.
 
 ## Troubleshooting
 
-| Message or symptom                                | What to do                                                                                             |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| "set the address of your house"                   | _Settings → Houses_: place the house on the map, then save the configuration of the integration again. |
-| "Gladys did not share the location of your house" | Reinstall the integration and accept the location access, or type stop numbers.                        |
-| Nothing in the Discover tab                       | Read the message of the configuration page: it says what is missing.                                   |
-| "Stop … is not in the RTC stop list"              | Check the number on the sign. A brand new stop comes with the next version of the integration.         |
-| Station "Removed from the àVélo network"          | The station left the network, often for the winter: it will come back by itself.                       |
-| A stop stays at 999                               | No departure scheduled (at night), or a route filter matching no route of the stop.                    |
+| Message or symptom                                | What to do                                                                                                                                                                                                                    |
+| ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| "set the address of your house"                   | _Settings → Houses_: place the house on the map, then save the configuration of the integration again.                                                                                                                        |
+| "Gladys did not share the location of your house" | Reinstall the integration and accept the location access, or type stop numbers.                                                                                                                                               |
+| Nothing in the Discover tab                       | Read the message of the configuration page: it says what is missing.                                                                                                                                                          |
+| "Stop … is not in the RTC stop list"              | Check the number on the sign. A brand new stop comes with the next version of the integration.                                                                                                                                |
+| Station "Removed from the àVélo network"          | The station left the network, often for the winter: it will come back by itself.                                                                                                                                              |
+| "Timetable unavailable"                           | The timetable service has nothing for this stop right now: there may be buses. The integration looks again every 15 minutes. If it lasts, the RTC may have removed the stop: check its sign, or look for the stop next to it. |
+| A stop stays at 999                               | No departure scheduled (at night), or a route filter matching no route of the stop.                                                                                                                                           |
 
 ## Privacy, data and licences
 
@@ -123,7 +125,7 @@ then "Back in service" when it returns. There is nothing to do.
 - Stop list: the RTC GTFS, shipped with the integration and updated with
   every version. "Application, produit ou service, intégrant les Informations
   publiques du Réseau de transport de la Capitale, mises à jour le
-  2026-10-11." ([terms](https://www.rtcquebec.ca/donnees-ouvertes))
+  2026-12-30." ([terms](https://www.rtcquebec.ca/donnees-ouvertes))
 - Departures: [Transitous](https://transitous.org/sources/), a free community
   service, from the RTC data.
 - Bikes: public GBFS feed of àVélo.

@@ -118,7 +118,7 @@ test('the departure trigger follows the trips of the timetable', async () => {
 test('scene action get_next_departures reads now and filters by route', async () => {
   stubFetch({
     '/v5/stoptimes': stopTimesPayload(Date.now(), [
-      { minutes: 1.5, routeId: '1-6', shortName: '6', headsign: "Terminus Place-D'Youville" },
+      { minutes: 1.5, routeId: '6', shortName: '6', headsign: "Terminus Place-D'Youville" },
       { minutes: 6.5 },
     ]),
   });

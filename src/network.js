@@ -7,6 +7,17 @@
 // by this file, their gtfs/ folder and their texts, not by their logic.
 // -----------------------------------------------------------------------------
 
+/**
+ * A text encoded twice in UTF-8, put right: the RTC GTFS writes "de VÃ©nus"
+ * for a few stops.
+ * @param {string} text
+ */
+export function repairUtf8(text) {
+  if (!/[\u00c2\u00c3][\u0080-\u00bf]/.test(text)) return text;
+  const repaired = Buffer.from(text, 'latin1').toString('utf8');
+  return repaired.includes('\ufffd') ? text : repaired;
+}
+
 export const NETWORK = {
   /** The operator, as riders call it. */
   operator: 'RTC',
@@ -23,10 +34,16 @@ export const NETWORK = {
     url: 'https://cdn.rtcquebec.ca/Site_Internet/DonneesOuvertes/googletransit.zip',
     // The RTC stop name repeats the code ("Champlain/1005"); the description
     // names the corner, as the sign does: "Rue Champlain / boul. Champlain".
-    stopName: (row) => row.stop_desc || row.stop_name,
+    stopName: (row) => repairUtf8(row.stop_desc || row.stop_name),
   },
 
-  /** Transitous ids are the GTFS ids behind this prefix: `ca-qc-RTC_1-1022`. */
+  /**
+   * Transitous ids are the GTFS ids behind this prefix: `ca-qc-RTC_1:1022`.
+   * In the RTC GTFS each sign is two rows with the same code: `0:1022` is the
+   * pole, where the buses stop, and `1:1022` its station (`parent_station`).
+   * Until 2026-12 it was one row, `1-1022`: these ids are not stable, the
+   * codes are (see `findByCode` in src/api/transitous.js).
+   */
   transitousPrefix: 'ca-qc-RTC_',
 
   /**

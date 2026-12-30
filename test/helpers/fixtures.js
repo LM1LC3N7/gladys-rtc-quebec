@@ -5,9 +5,9 @@
 // the integration reads).
 //
 // Stops are network landmarks of the stop table (gtfs/stops.json):
-//   1022  Saint-Paul / A.-Martin, by the Gare du Palais   (stop_id 1-1022)
-//   5601  de la Gare du Palais / A.-Martin                 (stop_id 1-5601)
-// Routes: route_id 1-1 is the 1, 1-18 the 18, 1-800 the Métrobus 800.
+//   1022  Saint-Paul / A.-Martin, by the Gare du Palais   (pole 0:1022, station 1:1022)
+//   5601  de la Gare du Palais / A.-Martin                 (pole 0:5601, station 1:5601)
+// Routes: route_id 1 is the 1, 18 the 18, 800 the Métrobus 800.
 // -----------------------------------------------------------------------------
 
 import { GBFS_URL } from '../../src/api/bikes.js';
@@ -82,7 +82,7 @@ export function bikeRoutes() {
 
 /**
  * /v5/stoptimes for one stop: departures `minutes` from `now` (ms). The
- * default route is the 1, leaving from Saint-Paul / A.-Martin (stop_id 1-1022).
+ * default route is the 1, leaving from Saint-Paul / A.-Martin (pole 0:1022, station 1:1022).
  */
 export function stopTimesPayload(now, entries) {
   const iso = (ms) => new Date(ms).toISOString();
@@ -92,10 +92,10 @@ export function stopTimesPayload(now, entries) {
       (
         {
           minutes,
-          routeId = '1-1',
+          routeId = '1',
           shortName = '1',
           headsign = 'Station Belvédère (Nord)',
-          stopId = '1-1022',
+          stopId = '0:1022',
           delayMinutes = 0,
           cancelled = false,
           realTime = false,

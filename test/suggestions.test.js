@@ -44,7 +44,7 @@ test('the closest stops and stations are suggested, named the way people know th
   assert.equal(found.status, 'ok');
   assert.deepEqual(
     found.stops.map((stop) => stop.id),
-    ['1064', '1022'],
+    ['1022', '1064'],
   );
   // Gare du Palais is around the corner, Bassin Louise 600 m away;
   // Université Laval (6 km) is beyond the 1 km radius.
@@ -57,8 +57,8 @@ test('the closest stops and stations are suggested, named the way people know th
   // saying what it is.
   const names = buildDiscoveredDevices(gladys, config).map((device) => device.name);
   assert.deepEqual(names, [
-    'RTC – A.-Martin / Saint-Paul',
     'RTC – Saint-Paul / A.-Martin (1 → Station Belvédère (Nord))',
+    'RTC – A.-Martin / Saint-Paul',
     'àVélo – Gare du Palais',
     'àVélo – Bassin Louise',
   ]);

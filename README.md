@@ -76,7 +76,7 @@ and the conventions.
 ## Data and licences
 
 - "Application, produit ou service, intégrant les Informations publiques du
-  Réseau de transport de la Capitale, mises à jour le 2026-10-11."
+  Réseau de transport de la Capitale, mises à jour le 2026-12-30."
   ([terms](https://www.rtcquebec.ca/donnees-ouvertes)) Update the date with
   every `npm run update-stops`.
 - Departures: [Transitous](https://transitous.org/sources/) (free community

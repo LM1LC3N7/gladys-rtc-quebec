@@ -101,7 +101,7 @@ test('a scheduled board is grey and marked "~", without asking for a key', async
   stubFetch({
     '/v5/stoptimes': stopTimesPayload(Date.now(), [
       { minutes: 5 },
-      { minutes: 20, routeId: '1-6', shortName: '6', headsign: "Terminus Place-D'Youville" },
+      { minutes: 20, routeId: '6', shortName: '6', headsign: "Terminus Place-D'Youville" },
     ]),
   });
   const content = await WIDGETS.departures(createFakeGladys(), {
@@ -136,4 +136,15 @@ test('a removed bike station gets a card that says so, not three zeros', () => {
     false,
   );
   assert.match(content.components[1].text.fr, /retirée pour la saison/);
+});
+
+test('a stop without a timetable says so, never "no upcoming departure"', async () => {
+  stubFetch({ '/v5/stoptimes': { stopTimes: [] } });
+  const content = await WIDGETS.departures(createFakeGladys(), {
+    settings: { stop: 'transit-stop:1022' },
+    config: normalizeConfig({ stops: '1022', language: 'fr' }),
+  });
+  assertValid(content);
+  assert.match(content.components[0].text.fr, /^Horaire indisponible/);
+  assert.match(content.components[0].text.en, /^Timetable unavailable/);
 });

@@ -13,6 +13,7 @@ import {
   stopByCode,
   stopsNear,
 } from '../src/api/stops.js';
+import { repairUtf8 } from '../src/network.js';
 import {
   buildStops,
   parseCsv,
@@ -24,14 +25,14 @@ test('a stop code gives its name, its position and its GTFS stop_ids', () => {
   const stop = stopByCode('1022');
   // The corner of the description, not the "Saint-Paul/1022" of the name.
   assert.equal(stop.name, 'Saint-Paul / A.-Martin');
-  assert.deepEqual(stop.ids, ['1-1022']);
-  assert.deepEqual(stop.query, ['1-1022']);
+  assert.deepEqual(stop.ids, ['0:1022', '1:1022']);
+  assert.deepEqual(stop.query, ['1:1022']);
   assert.equal(stopByCode('00000'), null);
 });
 
 test('route ids become the labels riders use', () => {
-  assert.equal(routeLabel('1-1'), '1');
-  assert.equal(routeLabel('1-800'), '800');
+  assert.equal(routeLabel('1'), '1');
+  assert.equal(routeLabel('800'), '800');
   assert.equal(routeLabel('nope'), null);
   assert.equal(normalizeRoute(' 099 '), '99');
   assert.equal(normalizeRoute('0'), '0');
@@ -122,4 +123,17 @@ test('the ZIP reader finds a deflated file in an archive', () => {
   const entries = zipEntries(zip);
   assert.equal(entries.get('stops.txt')().toString(), 'stop_id\n1\n');
   assert.throws(() => zipEntries(Buffer.alloc(40)), /Not a ZIP/);
+});
+
+test('every sign is a pole and its station, under the ids the RTC uses since 2026-12', () => {
+  for (const code of ['1134', '1022', '5601']) {
+    const stop = stopByCode(code);
+    assert.deepEqual([stop.ids, stop.query], [[`0:${code}`, `1:${code}`], [`1:${code}`]]);
+  }
+});
+
+test('a name the RTC encoded twice is put right', () => {
+  assert.equal(repairUtf8('de V\u00c3\u00a9nus'), 'de Vénus');
+  assert.equal(repairUtf8('de Vénus / Hôtel-Dieu'), 'de Vénus / Hôtel-Dieu');
+  assert.equal(stopByCode('11149').name, 'de Vénus');
 });
