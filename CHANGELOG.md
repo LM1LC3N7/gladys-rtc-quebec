@@ -17,6 +17,7 @@ the notes of the version's GitHub Release.
 - "Timetable unavailable" instead of "No upcoming departure" when the timetable service has nothing for a stop, or when the RTC removed the stop.
 - Scene action "Read the next departures": when the timetable is unavailable it succeeds, with the summary "Timetable unavailable" and empty numbers (`count` is 0 only when no departure is coming).
 - A stop the timetable service does not find is looked for again at the next refresh, then every 15 minutes.
+- "Departure approaching" trigger: at a stop with few buses, where the list also holds the same trip of the next days, it fired at every refresh; it now fires once per departure and threshold.
 - The status line names the routes of your stop filters that are not in the RTC route list.
 
 ### Changed

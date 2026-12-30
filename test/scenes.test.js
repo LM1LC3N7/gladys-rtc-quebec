@@ -92,11 +92,15 @@ test('bike station events', () => {
 
 test('the departure trigger follows the trips of the timetable', async () => {
   const gladys = createFakeGladys();
-  const at = (minutes) => ({ '/v5/stoptimes': stopTimesPayload(Date.now(), [{ minutes }]) });
-  stubFetch(at(7.5));
+  const now = Date.now();
+  // The same passage of the timetable, 7.5 then 4.5 minutes away.
+  const at = (delayMinutes) => ({
+    '/v5/stoptimes': stopTimesPayload(now, [{ minutes: 7.5, delayMinutes }]),
+  });
+  stubFetch(at(0));
   await pollDevice(gladys, { external_id: 'transit-stop:1022' }, config);
   restoreFetch();
-  stubFetch(at(4.5));
+  stubFetch(at(-3));
   clearPollSchedule();
   clearTransitousCache();
   await pollDevice(gladys, { external_id: 'transit-stop:1022' }, config);
@@ -113,6 +117,36 @@ test('the departure trigger follows the trips of the timetable', async () => {
       },
     },
   ]);
+});
+
+test('the same trip tomorrow, or twice in one run: one event per threshold and passage', async (t) => {
+  const START = Date.UTC(2027, 0, 5, 11);
+  const stops = normalizeConfig({ stops: '1022', language: 'fr' });
+  const thresholds = async (days, minutes) => {
+    clearSceneMemory();
+    clearStateCache();
+    const gladys = createFakeGladys();
+    const payload = stopTimesPayload(
+      START,
+      minutes.map((wait) => ({ minutes: wait })),
+    );
+    // The trip ids as Transitous writes them.
+    payload.stopTimes.forEach((entry, index) => {
+      entry.tripId = `${days[index]}_06:02_ca-qc-RTC_20270011multint_semaine20270011multint111705676`;
+    });
+    stubFetch({ '/v5/stoptimes': payload });
+    for (let minute = 0; minute <= 17; minute += 1) {
+      t.mock.timers.reset();
+      t.mock.timers.enable({ apis: ['Date'], now: START + minute * 60_000 });
+      clearPollSchedule();
+      await pollDevice(gladys, { external_id: 'transit-stop:1022' }, stops);
+    }
+    restoreFetch();
+    return gladys.sceneEvents.map(({ data }) => data.threshold);
+  };
+  const once = ['15', '10', '5', '3', '2', '1'];
+  assert.deepEqual(await thresholds(['20270105', '20270106'], [17.5, 1457.5]), once);
+  assert.deepEqual(await thresholds(['20270105', '20270105'], [17.5, 47.5]), once);
 });
 
 test('scene action get_next_departures reads now and filters by route', async () => {
