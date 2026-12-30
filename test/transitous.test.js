@@ -8,6 +8,7 @@ import {
   clearTransitousCache,
   DeparturesUnavailableError,
   describeStop,
+  FIRST_UNKNOWN_MAX_AGE_MS,
   formatRoutes,
   gtfsId,
   knownStop,
@@ -246,16 +247,41 @@ test('a stop Transitous has under no id at all is unavailable, without insisting
   await assert.rejects(scheduledDepartures(stop, { now: NOW }), (err) =>
     /n’a pas l’arrêt 1022/.test(err.userMessage.fr),
   );
-  await assert.rejects(
-    scheduledDepartures(stop, { now: NOW + UNAVAILABLE_MAX_AGE_MS - 1 }),
-    DeparturesUnavailableError,
-  );
-  assert.equal(calls.length, 2);
-  await assert.rejects(
-    scheduledDepartures(stop, { now: NOW + UNAVAILABLE_MAX_AGE_MS }),
-    DeparturesUnavailableError,
-  );
-  assert.equal(calls.length, 4);
+  const askedAt = async (now, requests) => {
+    await assert.rejects(scheduledDepartures(stop, { now }), DeparturesUnavailableError);
+    assert.equal(calls.length, requests);
+  };
+  // A first 404 may be passing: asked again a minute later, then every 15.
+  await askedAt(NOW + FIRST_UNKNOWN_MAX_AGE_MS - 1, 2);
+  const second = NOW + FIRST_UNKNOWN_MAX_AGE_MS;
+  await askedAt(second, 4);
+  await askedAt(second + UNAVAILABLE_MAX_AGE_MS - 1, 4);
+  await askedAt(second + UNAVAILABLE_MAX_AGE_MS, 6);
+});
+
+test('a passing 404 costs a minute, each time', async () => {
+  const stop = { id: '1022', routes: [] };
+  const down = renumbered({ poles: [] });
+  const up = { '/v5/stoptimes': stopTimesPayload(NOW, [{ minutes: 30 }]) };
+  const read = (answers, now) => {
+    restoreFetch();
+    stubFetch(answers);
+    return scheduledDepartures(stop, { now });
+  };
+  await assert.rejects(read(down, NOW), DeparturesUnavailableError);
+  assert.equal((await read(up, NOW + FIRST_UNKNOWN_MAX_AGE_MS)).length, 1);
+  // The answer in between makes the next 404 a first one again.
+  await assert.rejects(read(down, NOW + 300_000), DeparturesUnavailableError);
+  assert.equal((await read(up, NOW + 300_000 + FIRST_UNKNOWN_MAX_AGE_MS)).length, 1);
+});
+
+test('two reads failing together are one failure: still asked again a minute later', async () => {
+  const calls = stubFetch(renumbered({ poles: [] }));
+  const read = (now) => scheduledDepartures({ id: '1022', routes: [] }, { now });
+  await Promise.allSettled([read(NOW), read(NOW)]);
+  const before = calls.length;
+  await assert.rejects(read(NOW + FIRST_UNKNOWN_MAX_AGE_MS), DeparturesUnavailableError);
+  assert.equal(calls.length, before + 2);
 });
 
 test('an outage is an outage: no search, no "unavailable"', async () => {

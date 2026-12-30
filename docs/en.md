@@ -83,7 +83,7 @@ filter after `@` and a name after `:`.
 - **Next departure**, **Departure 2**…: the minutes to wait. 999 means no
   departure is scheduled, or that the timetable is unavailable: **Next
   departures** tells which.
-- **Next departure route**…: the route ("800", "11G").
+- **Next departure route**…: the route ("800", "54G").
 - **Next departures**: a summary, e.g. `1 ~3 min · 6 ~11 min`.
 
 **àVélo station:** the bikes (e-bikes included), the e-bikes, the free docks
@@ -106,17 +106,39 @@ then "Back in service" when it returns. There is nothing to do.
 **Action:** **Read the next departures**: e.g. a message every morning "Your
 800 comes in {{minutes}} minutes".
 
+When the timetable is unavailable the action still succeeds: the **Departure
+board** (`summary`) reads "Timetable unavailable", and the numbers (`minutes`,
+`following_minutes`, `count`) are **empty**. `count` is 0 only when no departure
+is scheduled. In a message, prefer `{{summary}}`: it reads well in every case.
+
 ## Troubleshooting
 
-| Message or symptom                                | What to do                                                                                                                                                                                                                    |
-| ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| "set the address of your house"                   | _Settings → Houses_: place the house on the map, then save the configuration of the integration again.                                                                                                                        |
-| "Gladys did not share the location of your house" | Reinstall the integration and accept the location access, or type stop numbers.                                                                                                                                               |
-| Nothing in the Discover tab                       | Read the message of the configuration page: it says what is missing.                                                                                                                                                          |
-| "Stop … is not in the RTC stop list"              | Check the number on the sign. A brand new stop comes with the next version of the integration.                                                                                                                                |
-| Station "Removed from the àVélo network"          | The station left the network, often for the winter: it will come back by itself.                                                                                                                                              |
-| "Timetable unavailable"                           | The timetable service has nothing for this stop right now: there may be buses. The integration looks again every 15 minutes. If it lasts, the RTC may have removed the stop: check its sign, or look for the stop next to it. |
-| A stop stays at 999                               | No departure scheduled (at night), or a route filter matching no route of the stop.                                                                                                                                           |
+| Message or symptom                                | What to do                                                                                                                                                                                                                                                                                     |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| "set the address of your house"                   | _Settings → Houses_: place the house on the map, then save the configuration of the integration again.                                                                                                                                                                                         |
+| "Gladys did not share the location of your house" | Reinstall the integration and accept the location access, or type stop numbers.                                                                                                                                                                                                                |
+| Nothing in the Discover tab                       | Read the message of the configuration page: it says what is missing.                                                                                                                                                                                                                           |
+| "Stop … is not in the RTC stop list"              | Check the number on the sign. A brand new stop comes with the next version of the integration.                                                                                                                                                                                                 |
+| Station "Removed from the àVélo network"          | The station left the network, often for the winter: it will come back by itself.                                                                                                                                                                                                               |
+| "Timetable unavailable"                           | The timetable service has nothing for this stop right now: there may be buses. The integration looks again every 15 minutes (at the next refresh the first time, when the stop is not found). If it lasts, the RTC may have removed the stop: check its sign, or look for the stop next to it. |
+| A stop stays at 999                               | No departure scheduled (at night), or a route filter matching no route of the stop.                                                                                                                                                                                                            |
+| "Not in the RTC route list"                       | A route of your filters (after `@`) does not exist, or no longer does: see below.                                                                                                                                                                                                              |
+
+### Stops and routes removed by the RTC
+
+The RTC data of 2026-12-30 no longer holds 194 stops and 37 routes of the
+previous list: 11G, 13A, 13B, 14, 14A, 14G, 15, 15A, 15B, 25, 25G, 33, 54A,
+55A, 64, 65, 75, 77, 79G, 86G, 92A, 133, 214, 215, 230, 239, 277, 315, 332, 344,
+377, 391, 402, 420, 460, 577 and 915.
+
+- **A removed stop** shows "Timetable unavailable". Look for the stop next to
+  it with **Find a stop**, add it, then delete the old device.
+- **A stop filtered on a removed route** (for example `1022@11G`) shows "No
+  upcoming departure" for good. Change the filter in **Stops**, save, add the
+  new device from the **Discover** tab, then delete the old one. The message at
+  the top of the configuration page names the routes.
+
+If the device was used in a scene or a widget, choose the new one there.
 
 ## Privacy, data and licences
 

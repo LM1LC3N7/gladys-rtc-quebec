@@ -89,7 +89,7 @@ filtre de lignes après `@` et un nom après `:`.
 - **Prochain passage**, **Passage 2**… : les minutes d'attente. 999 signifie
   qu'aucun passage n'est prévu, ou que l'horaire est indisponible : **Prochains
   passages** dit lequel des deux.
-- **Ligne du prochain passage**… : le numéro de ligne (« 800 », « 11G »).
+- **Ligne du prochain passage**… : le numéro de ligne (« 800 », « 54G »).
 - **Prochains passages** : un résumé, par exemple `1 ~3 min · 6 ~11 min`.
 
 **Station àVélo :** les vélos (électriques compris), les vélos électriques,
@@ -113,17 +113,41 @@ fois, puis « Remise en service » quand elle revient. Il n'y a rien à faire.
 **Action :** **Lire les prochains passages** : par exemple, un message chaque
 matin « Ton 800 passe dans {{minutes}} minutes ».
 
+Quand l'horaire est indisponible, l'action réussit quand même : le **Tableau
+des passages** (`summary`) vaut « Horaire indisponible », et les nombres
+(`minutes`, `following_minutes`, `count`) sont **vides**. `count` vaut 0
+seulement quand aucun passage n'est prévu. Dans un message, préférez donc
+`{{summary}}`, qui reste lisible dans tous les cas.
+
 ## Dépannage
 
-| Message ou symptôme                                    | Que faire                                                                                                                                                                                                                                              |
-| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| « indiquez l'adresse de votre maison »                 | _Paramètres → Maisons_ : placez la maison sur la carte, puis enregistrez à nouveau la configuration de l'intégration.                                                                                                                                  |
-| « Gladys n'a pas partagé la position de votre maison » | Réinstallez l'intégration et acceptez l'accès à la position, ou tapez des numéros d'arrêt.                                                                                                                                                             |
-| Rien dans l'onglet Découverte                          | Lisez le message de la page de configuration : il dit ce qui manque.                                                                                                                                                                                   |
-| « L'arrêt … n'est pas dans la liste des arrêts »       | Vérifiez le numéro sur le panneau. Un arrêt tout nouveau arrive avec la prochaine version de l'intégration.                                                                                                                                            |
-| Station « Retirée du réseau àVélo »                    | La station n'est plus dans le réseau, souvent pour l'hiver : elle reviendra seule.                                                                                                                                                                     |
-| « Horaire indisponible »                               | Le service des horaires n'a rien pour cet arrêt pour l'instant : il y a peut-être des bus. L'intégration regarde à nouveau toutes les 15 minutes. Si cela dure, le RTC a peut-être supprimé l'arrêt : vérifiez le panneau, ou cherchez l'arrêt voisin. |
-| Un arrêt reste à 999                                   | Aucun passage prévu (la nuit), ou un filtre de ligne qui ne correspond à aucune ligne de l'arrêt.                                                                                                                                                      |
+| Message ou symptôme                                    | Que faire                                                                                                                                                                                                                                                                                                                     |
+| ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| « indiquez l'adresse de votre maison »                 | _Paramètres → Maisons_ : placez la maison sur la carte, puis enregistrez à nouveau la configuration de l'intégration.                                                                                                                                                                                                         |
+| « Gladys n'a pas partagé la position de votre maison » | Réinstallez l'intégration et acceptez l'accès à la position, ou tapez des numéros d'arrêt.                                                                                                                                                                                                                                    |
+| Rien dans l'onglet Découverte                          | Lisez le message de la page de configuration : il dit ce qui manque.                                                                                                                                                                                                                                                          |
+| « L'arrêt … n'est pas dans la liste des arrêts »       | Vérifiez le numéro sur le panneau. Un arrêt tout nouveau arrive avec la prochaine version de l'intégration.                                                                                                                                                                                                                   |
+| Station « Retirée du réseau àVélo »                    | La station n'est plus dans le réseau, souvent pour l'hiver : elle reviendra seule.                                                                                                                                                                                                                                            |
+| « Horaire indisponible »                               | Le service des horaires n'a rien pour cet arrêt pour l'instant : il y a peut-être des bus. L'intégration regarde à nouveau toutes les 15 minutes (dès la lecture suivante la première fois, si l'arrêt est introuvable). Si cela dure, le RTC a peut-être supprimé l'arrêt : vérifiez le panneau, ou cherchez l'arrêt voisin. |
+| Un arrêt reste à 999                                   | Aucun passage prévu (la nuit), ou un filtre de ligne qui ne correspond à aucune ligne de l'arrêt.                                                                                                                                                                                                                             |
+| « Absent de la liste des lignes RTC »                  | Une ligne de vos filtres (après `@`) n'existe pas, ou plus : voir ci-dessous.                                                                                                                                                                                                                                                 |
+
+### Arrêts et lignes retirés par le RTC
+
+Dans les données du RTC du 2026-12-30, 194 arrêts et 37 lignes de l'ancienne
+liste ne figurent plus : 11G, 13A, 13B, 14, 14A, 14G, 15, 15A, 15B, 25, 25G,
+33, 54A, 55A, 64, 65, 75, 77, 79G, 86G, 92A, 133, 214, 215, 230, 239, 277, 315,
+332, 344, 377, 391, 402, 420, 460, 577 et 915.
+
+- **Un arrêt retiré** affiche « Horaire indisponible ». Cherchez l'arrêt voisin
+  avec **Chercher un arrêt**, ajoutez-le, puis supprimez l'ancien appareil.
+- **Un arrêt filtré sur une ligne retirée** (par exemple `1022@11G`) affiche
+  « Aucun passage à venir » en permanence. Changez le filtre dans **Arrêts**,
+  enregistrez, ajoutez le nouvel appareil dans l'onglet **Découverte**, puis
+  supprimez l'ancien. Le message en haut de la page de configuration nomme les
+  lignes concernées.
+
+Si l'appareil servait dans une scène ou un widget, choisissez-y le nouveau.
 
 ## Vie privée, données et licences
 

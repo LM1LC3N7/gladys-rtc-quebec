@@ -136,6 +136,29 @@ test('scene action get_next_departures reads now and filters by route', async ()
   });
 });
 
+test('scene action get_next_departures: no timetable is said, and is not "no departure"', async () => {
+  stubFetch({ '/v5/stoptimes': { stopTimes: [] } });
+  const run = (language) =>
+    SCENE_ACTIONS.get_next_departures(createFakeGladys(), {
+      fields: { stop: 'transit-stop:1022' },
+      config: normalizeConfig({ stops: '1022', language }),
+    });
+  assert.deepEqual(await run('fr'), {
+    route: '',
+    minutes: null,
+    following_minutes: null,
+    summary: 'Horaire indisponible',
+    count: null,
+  });
+  assert.equal((await run('en')).summary, 'Timetable unavailable');
+
+  // An outage still fails the action.
+  clearTransitousCache();
+  restoreFetch();
+  stubFetch({ '/v5/stoptimes': { status: 503, body: 'down' } });
+  await assert.rejects(run('fr'), /HTTP 503/);
+});
+
 test('no line status in Québec: the action is not registered', () => {
   assert.equal(SCENE_ACTIONS.get_line_status, undefined);
 });

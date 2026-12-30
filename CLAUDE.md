@@ -117,7 +117,7 @@ cards.
   (`realTime: false`). `/v5/stoptimes` is asked with
   `radius=1&exactRadius=true` (`radius=0` misses some stops), else it answers
   for a group of stops. A 404 is an id that changed: `findByCode` looks for the
-  sign on `/v1/map/stops` by its `stopCode`. No stop time at all is
+  sign on `/v1/map/stops` by its `stopCode`; not found, it is asked again after a minute, then every 15. No stop time at all is
   `DeparturesUnavailableError`, "Timetable unavailable", never an empty board. Usage policy:
   open-source non-commercial, User-Agent with a contact, stay light — keep the
   caches and the 120 s floor (`MIN_SCHEDULE_POLL_FREQUENCY`).

@@ -3,6 +3,7 @@
 ## Next patch
 
 - Migration review minors: see `_lots/migration-reviews/w12-gladys-rtc-quebec-r1.md`.
+- 124 stops of `gtfs/stops.json` have no trip at all until June 2027 (71 were already in the previous table; checked on 2600): "Timetable unavailable" for good, yet suggested near the house like the others. Drop them in `scripts/update-stops.mjs` (review `_lots/hors-lot/review-rtc-ttc-r1.md`, minor 6).
 
 ## Decisions
 

@@ -12,10 +12,16 @@ the notes of the version's GitHub Release.
 
 ### Fixed
 
-- Every stop was in error since the RTC renumbered its stops (`1-1134` became `0:1134`): the departures are back, with nothing to redo for the stops already added.
+- Every stop was in error since the RTC renumbered its stops (`1-1134` became `0:1134`): the departures are back, with nothing to redo for the stops already added, except the ones below.
 - A stop whose identifier changes again is now found by the number on its sign.
 - "Timetable unavailable" instead of "No upcoming departure" when the timetable service has nothing for a stop, or when the RTC removed the stop.
-- Stop and route lists updated to the RTC data of 2026-12-30.
+- Scene action "Read the next departures": when the timetable is unavailable it succeeds, with the summary "Timetable unavailable" and empty numbers (`count` is 0 only when no departure is coming).
+- A stop the timetable service does not find is looked for again at the next refresh, then every 15 minutes.
+- The status line names the routes of your stop filters that are not in the RTC route list.
+
+### Changed
+
+- Stop and route lists updated to the RTC data of 2026-12-30. The RTC removed 194 stops and 37 routes (11G, 13A, 13B, 14, 14A, 14G, 15, 15A, 15B, 25, 25G, 33, 54A, 55A, 64, 65, 75, 77, 79G, 86G, 92A, 133, 214, 215, 230, 239, 277, 315, 332, 344, 377, 391, 402, 420, 460, 577, 915). **To do if you use one of them**: a removed stop shows "Timetable unavailable", look for the one next to it; a stop filtered on a removed route (`1022@11G`) shows "No upcoming departure" for good, change its filter. In both cases add the new device from the Discover tab, then delete the old one.
 
 ## [0.1.6] - 2026-12-10
 
