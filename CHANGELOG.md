@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [0.1.7] - 2026-12-30
+
 ### Fixed
 
 - Every stop was in error since the RTC renumbered its stops (`1-1134` became `0:1134`): the departures are back, with nothing to redo for the stops already added, except the ones below.
@@ -77,7 +79,8 @@ the notes of the version's GitHub Release.
 - Stop search by name or number, in the stop list shipped with the image.
 - Dashboard widgets, scene triggers and scene action (Gladys 5.1.0+).
 
-[Unreleased]: https://github.com/LM1LC3N7/gladys-rtc-quebec/compare/v0.1.6...HEAD
+[Unreleased]: https://github.com/LM1LC3N7/gladys-rtc-quebec/compare/v0.1.7...HEAD
+[0.1.7]: https://github.com/LM1LC3N7/gladys-rtc-quebec/compare/v0.1.6...v0.1.7
 [0.1.6]: https://github.com/LM1LC3N7/gladys-rtc-quebec/compare/v0.1.5...v0.1.6
 [0.1.5]: https://github.com/LM1LC3N7/gladys-rtc-quebec/compare/v0.1.4...v0.1.5
 [0.1.4]: https://github.com/LM1LC3N7/gladys-rtc-quebec/compare/v0.1.3...v0.1.4
