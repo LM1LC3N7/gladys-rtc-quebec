@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [0.1.8] - 2026-12-31
+
 ### Security
 
 - `ws` 8.23.4 in the lock (GHSA-rx28-c24h-x234, GHSA-w7p6-25gg-jppr,
@@ -85,7 +87,8 @@ the notes of the version's GitHub Release.
 - Stop search by name or number, in the stop list shipped with the image.
 - Dashboard widgets, scene triggers and scene action (Gladys 5.1.0+).
 
-[Unreleased]: https://github.com/LM1LC3N7/gladys-rtc-quebec/compare/v0.1.7...HEAD
+[Unreleased]: https://github.com/LM1LC3N7/gladys-rtc-quebec/compare/v0.1.8...HEAD
+[0.1.8]: https://github.com/LM1LC3N7/gladys-rtc-quebec/compare/v0.1.7...v0.1.8
 [0.1.7]: https://github.com/LM1LC3N7/gladys-rtc-quebec/compare/v0.1.6...v0.1.7
 [0.1.6]: https://github.com/LM1LC3N7/gladys-rtc-quebec/compare/v0.1.5...v0.1.6
 [0.1.5]: https://github.com/LM1LC3N7/gladys-rtc-quebec/compare/v0.1.4...v0.1.5
