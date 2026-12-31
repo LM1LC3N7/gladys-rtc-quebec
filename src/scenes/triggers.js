@@ -62,6 +62,29 @@ export const BIKE_EVENTS = {
 /** @type {Map<string, unknown>} previous reading, per blueprint key. */
 const previousReadings = new Map();
 
+/**
+ * Forget the previous reading of one device (a stop in a long outage,
+ * src/devices/outage.js): the next one starts afresh.
+ * @param {string} key the blueprint key
+ */
+export function forgetSceneReading(key) {
+  previousReadings.delete(key);
+}
+
+/**
+ * A read of one device failed: a bus it would have shown then gone is not announced
+ * at the next good read, when it is on the board for a few seconds more.
+ * @param {string} key the blueprint key
+ */
+export function missSceneReading(key) {
+  const previous = previousReadings.get(key);
+  if (!Array.isArray(previous)) return;
+  previousReadings.set(
+    key,
+    previous.map((departure) => ({ ...departure, missed: true })),
+  );
+}
+
 /** Forget every previous reading (configuration change, tests). */
 export function clearSceneMemory() {
   previousReadings.clear();
@@ -85,22 +108,27 @@ const followedBy = (departure) => departure.passage ?? departure.tripId;
  * mark crossed fires, not only the closest one: a stop read every five minutes
  * can go from 11 to 4 in one step, and a scene waiting for "10" is as entitled
  * to run as one waiting for "5". A trip absent from the previous read is not
- * followed yet — it appeared, it did not approach.
+ * followed yet — it appeared, it did not approach. One that left while the reads
+ * were failing (`missed`, see `missSceneReading`) is not announced.
  *
- * @param {{ passage?: string, tripId?: string, route: string, minutes: number }[]} previous
- * @param {{ passage?: string, tripId?: string, route: string, minutes: number }[]} current
+ * @param {{ passage?: string, tripId?: string, route: string, minutes: number,
+ *   missed?: boolean }[]} previous
+ * @param {{ passage?: string, tripId?: string, route: string, time: number,
+ *   minutes: number }[]} current
+ * @param {number} nowSeconds POSIX time
  * @returns {{ departure: object, threshold: number }[]}
  */
-export function departureCrossings(previous, current) {
+export function departureCrossings(previous, current, nowSeconds) {
   const before = new Map(
-    previous.filter(followedBy).map((departure) => [followedBy(departure), departure.minutes]),
+    previous.filter(followedBy).map((departure) => [followedBy(departure), departure]),
   );
   const crossings = [];
   for (const departure of current) {
     const was = before.get(followedBy(departure));
     if (was === undefined) continue;
+    if (was.missed && departure.time < nowSeconds) continue;
     for (const threshold of DEPARTURE_THRESHOLDS) {
-      if (was > threshold && departure.minutes <= threshold) {
+      if (was.minutes > threshold && departure.minutes <= threshold) {
         crossings.push({ departure, threshold });
       }
     }
@@ -205,16 +233,18 @@ export function sceneEventsBetween(
 ) {
   switch (blueprint.type) {
     case STOP_TYPE:
-      return departureCrossings(previous, current).map(({ departure, threshold }) => ({
-        key: SCENE_TRIGGERS.DEPARTURE_APPROACHING,
-        data: {
-          stop: deviceExternalId,
-          stop_name: name,
-          route: departure.route,
-          threshold: String(threshold),
-          minutes: departure.minutes,
-        },
-      }));
+      return departureCrossings(previous, current, Math.floor(Date.now() / 1000)).map(
+        ({ departure, threshold }) => ({
+          key: SCENE_TRIGGERS.DEPARTURE_APPROACHING,
+          data: {
+            stop: deviceExternalId,
+            stop_name: name,
+            route: departure.route,
+            threshold: String(threshold),
+            minutes: departure.minutes,
+          },
+        }),
+      );
     case LINES_TYPE:
       return lineEvents(previous, current).map(({ line, event }) => ({
         key: SCENE_TRIGGERS.LINE_STATUS_CHANGED,

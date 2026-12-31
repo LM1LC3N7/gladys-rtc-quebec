@@ -10,6 +10,16 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Fixed
+
+- During an outage of Transitous (the timetable), the last departures stayed on screen as if they were
+  current, and the configuration page said "connected". After about 3 minutes (three failed reads in a
+  row at least), a stop now shows 999 and "No data right now", and the configuration page says so, until
+  the next good read.
+- "Departure approaching" could announce, once the source was back, a bus already gone, or a threshold
+  crossed up to 15 minutes earlier. A bus that left during the failure is no longer announced, and after
+  5 minutes without a good read the thresholds crossed meanwhile are dropped.
+
 ## [0.1.8] - 2026-12-31
 
 ### Security
